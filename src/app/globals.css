@@ -59,6 +59,49 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* Booking / enquiry modal: viewport-bound panel with independent scrolling */
+.booking-modal-overlay {
+  height: 100vh;
+  height: 100dvh;
+  padding: 16px 0;
+  padding-top: max(16px, env(safe-area-inset-top));
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.booking-modal-panel {
+  width: 95%;
+  max-width: 768px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+
+@media (min-width: 640px) {
+  .booking-modal-panel {
+    width: 90%;
+  }
+}
+
+.booking-modal-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-gutter: stable;
+}
+
+@media (max-height: 520px) {
+  .booking-modal-overlay {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .booking-modal-panel {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+}
+
 /* Subtle athletic film grain overlay */
 .film-grain {
   position: fixed;
