@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { registerLenis } from "@/lib/scroll-lock";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,6 +30,7 @@ export function SmoothScrollProvider({
       touchMultiplier: 1.4,
     });
     lenisRef.current = lenis;
+    registerLenis(lenis);
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -40,6 +42,7 @@ export function SmoothScrollProvider({
 
     return () => {
       lenisRef.current = null;
+      registerLenis(null);
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
