@@ -74,9 +74,12 @@ let dbInstance: DatabaseSync | null = null;
 
 function getDbPath(): string {
   const configured = process.env.DATABASE_PATH;
+  const defaultPath = process.env.VERCEL
+    ? path.join("/tmp", "crossfit-agni.db")
+    : path.resolve(process.cwd(), "data", "crossfit-agni.db");
   const resolved = configured
     ? path.resolve(process.cwd(), configured)
-    : path.resolve(process.cwd(), "data", "crossfit-agni.db");
+    : defaultPath;
   const dir = path.dirname(resolved);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
