@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #090909;
+  --bg-secondary: #141414;
+  --bg-card: #1b1b1b;
+  --accent-primary: #ff5a1f;
+  --accent-secondary: #ff7a32;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+}
+
+@theme inline {
+  --color-obsidian: #090909;
+  --color-carbon: #141414;
+  --color-graphite: #1b1b1b;
+  --color-ember: #ff5a1f;
+  --color-flame: #ff7a32;
+  --color-muted: #a3a3a3;
+  --font-display: var(--font-bebas-neue), "Bebas Neue", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-clamp {
+  font-size: clamp(2.85rem, 11vw, 7.2rem);
+  line-height: 0.94;
+}
+
+.section-clamp {
+  font-size: clamp(2.4rem, 7.5vw, 4.75rem);
+  line-height: 0.95;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.font-display {
+  font-family: var(--font-bebas-neue), "Bebas Neue", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Subtle athletic film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5a1f;
+}
