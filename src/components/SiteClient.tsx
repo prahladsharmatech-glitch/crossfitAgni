@@ -38,6 +38,7 @@ import { GoogleMapEmbed } from "./GoogleMapEmbed";
 import { KineticMarquee } from "./motion/KineticMarquee";
 import { TiltCard } from "./motion/TiltCard";
 import { MobileActionBar } from "./MobileActionBar";
+import { FitnessCalculators } from "./FitnessCalculators";
 
 interface SiteClientProps {
   programs: ProgramRecord[];
@@ -454,6 +455,9 @@ export function SiteClient({
 
         {/* 6. TRAINING GALLERY WITH LIGHTBOX */}
         <GallerySection images={gallery} />
+
+        {/* 6.5 FITNESS MATHEMATICS (BMI, BMR/TDEE, 1RM) */}
+        <FitnessCalculators />
 
         {/* 7. COACHES */}
         <section

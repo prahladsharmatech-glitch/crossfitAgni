@@ -114,11 +114,25 @@ export function HeroSection({
                       delay: 0.14 + i * 0.13,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className={`block ${
-                      i === lines.length - 1 ? "text-[#FF5A1F]" : "text-white"
+                    className={`relative inline-block ${
+                      i === lines.length - 1
+                        ? "bg-gradient-to-r from-[#FF5A1F] via-[#FF9B54] to-[#FF5A1F] bg-[length:200%_auto] bg-clip-text text-transparent animate-[pulse_4s_ease-in-out_infinite]"
+                        : "text-white"
                     }`}
                   >
                     {line}.
+                    {i === lines.length - 1 && (
+                      <motion.span
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{
+                          duration: 0.85,
+                          delay: 0.55,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="mt-1 block h-[4px] w-full origin-left bg-gradient-to-r from-[#FF5A1F] via-[#FF7A32] to-transparent shadow-[0_0_20px_rgba(255,90,31,0.75)]"
+                      />
+                    )}
                   </motion.span>
                 </span>
               ))
