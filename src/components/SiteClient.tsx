@@ -39,6 +39,7 @@ import { KineticMarquee } from "./motion/KineticMarquee";
 import { TiltCard } from "./motion/TiltCard";
 import { MobileActionBar } from "./MobileActionBar";
 import { FitnessCalculators } from "./FitnessCalculators";
+import { FaqSection } from "./FaqSection";
 
 interface SiteClientProps {
   programs: ProgramRecord[];
@@ -641,6 +642,9 @@ export function SiteClient({
             </div>
           </div>
         </section>
+
+        {/* 10.5 SEO FAQ SECTION WITH FAQPage SCHEMA */}
+        <FaqSection />
 
         {/* 11. CONTACT SECTION */}
         <section

@@ -5,9 +5,10 @@ import { CROSSFIT_GLOSSARY } from "@/lib/constants";
 import { SubpageShell } from "@/components/SubpageShell";
 
 export const metadata: Metadata = {
-  title: "WOD & CrossFit Terminology",
+  title: "WOD & CrossFit Terminology | HRBR Layout, Bengaluru",
   description:
     "Daily Workout of the Day (WOD) overview and essential CrossFit terminology glossary (AMRAP, EMOM, MetCon, Rx'd) from CrossFit Agni Bengaluru.",
+  alternates: { canonical: "/wod" },
 };
 
 const EXTRA_TERMS = [

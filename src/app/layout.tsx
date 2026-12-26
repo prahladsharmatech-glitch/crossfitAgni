@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Bebas_Neue, Inter } from "next/font/google";
 import "./globals.css";
 import { BUSINESS } from "@/lib/constants";
@@ -6,6 +7,9 @@ import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { CinematicIntro } from "@/components/motion/CinematicIntro";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+const GSC_TOKEN = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -31,23 +35,27 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.crossfitagni.com"
   ),
   title: {
-    default: "CrossFit Agni | Premier CrossFit Box in HRBR Layout, Bengaluru",
-    template: "%s | CrossFit Agni",
+    default:
+      "CrossFit Agni | Best CrossFit Gym in HRBR Layout, Kalyan Nagar, Bengaluru",
+    template: "%s | CrossFit Agni Bengaluru",
   },
   description:
-    "CrossFit Agni in HRBR Layout, Kalyan Nagar, Bengaluru. Over 10 years as an official CrossFit affiliate offering daily WODs, strength & conditioning, personal training, and nutrition counseling.",
+    "CrossFit Agni is an official CrossFit affiliate in HRBR Layout 1st Block, Kalyan Nagar & Banaswadi, Bengaluru. 10+ years of coach-led group WODs, strength & conditioning, personal training, nutrition counseling, and 5to42 running coaching.",
   keywords: [
     "CrossFit Agni",
-    "CrossFit Bengaluru",
-    "CrossFit HRBR Layout",
-    "CrossFit Kalyan Nagar",
-    "Functional Fitness Bangalore",
-    "Strength and Conditioning Bengaluru",
-    "Gym in Kalyan Nagar",
+    "gym in HRBR Layout",
+    "gym in Kalyan Nagar",
+    "CrossFit gym Bengaluru",
+    "fitness center in Banaswadi",
+    "personal trainer in Kalyan Nagar",
+    "functional fitness Bengaluru",
+    "strength and conditioning Bangalore",
+    "5to42 running coaching Bengaluru",
   ],
   alternates: {
     canonical: "/",
   },
+  ...(GSC_TOKEN ? { verification: { google: GSC_TOKEN } } : {}),
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -81,12 +89,28 @@ export const metadata: Metadata = {
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "ExerciseGym",
+  "@id": `${BUSINESS.siteUrl}/#gym`,
   name: BUSINESS.name,
   url: BUSINESS.siteUrl,
   telephone: BUSINESS.phones[0],
   email: BUSINESS.email,
+  priceRange: "$$",
+  hasMap: BUSINESS.mapsQueryUrl,
+  sameAs: [BUSINESS.instagramUrl, BUSINESS.facebookUrl, BUSINESS.twitterUrl],
   description:
-    "Official CrossFit affiliate in HRBR Layout, Kalyan Nagar, Bengaluru offering group CrossFit WODs, strength and conditioning, personal training, and nutrition counseling.",
+    "Official CrossFit affiliate in HRBR Layout, Kalyan Nagar, Banaswadi, Bengaluru offering group CrossFit WODs, strength and conditioning, personal training, nutrition counseling, and 5to42 running coaching.",
+  areaServed: [
+    { "@type": "Place", name: "HRBR Layout, Bengaluru" },
+    { "@type": "Place", name: "Kalyan Nagar, Bengaluru" },
+    { "@type": "Place", name: "Banaswadi, Bengaluru" },
+    { "@type": "Place", name: "Subbaiahnapalya, Bengaluru" },
+    { "@type": "City", name: "Bengaluru" },
+  ],
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 13.02047,
+    longitude: 77.62416,
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: `${BUSINESS.addressLine1}, ${BUSINESS.addressLine2}`,
@@ -123,7 +147,10 @@ const localBusinessJsonLd = {
       closes: "20:00",
     },
   ],
-  image: `${BUSINESS.siteUrl}/images/hero-agni.jpg`,
+  image: [
+    `${BUSINESS.siteUrl}/images/hero-agni.jpg`,
+    `${BUSINESS.siteUrl}/images/agni-community-team.jpg`,
+  ],
 };
 
 export default function RootLayout({
@@ -140,6 +167,20 @@ export default function RootLayout({
             __html: JSON.stringify(localBusinessJsonLd),
           }}
         />
+        {GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}', { anonymize_ip: true });`}
+            </Script>
+          </>
+        )}
       </head>
       <body className="bg-[#090909] text-white antialiased selection:bg-[#FF5A1F] selection:text-white">
         <div className="film-grain" aria-hidden="true" />

@@ -4,9 +4,10 @@ import { ArrowRight, Flame, Footprints, Timer, Trophy } from "lucide-react";
 import { SubpageShell } from "@/components/SubpageShell";
 
 export const metadata: Metadata = {
-  title: "5to42 Fire Your Run | Running & Endurance",
+  title: "5to42 Fire Your Run | Running Coaching in Bengaluru",
   description:
     "A comprehensive 1:1 professional coaching programme for running—5km, 10km, 21km, or 42km—at CrossFit Agni, HRBR Layout, Bengaluru.",
+  alternates: { canonical: "/running" },
 };
 
 const PILLARS = [
