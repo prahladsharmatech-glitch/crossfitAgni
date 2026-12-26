@@ -25,7 +25,7 @@ export const BUSINESS: VerifiedBusinessInfo = {
     "CrossFit Agni, 1st Floor, 2C-738, 2nd Cross Rd, HRBR Layout 1st Block, Subbaiahnapalya, Banaswadi, Bengaluru, Karnataka 560043, India",
   phones: ["+91 91088 50776", "+91 80950 78341"],
   email: "info@strongnslender.com",
-  siteUrl: "https://www.crossfitagni.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://crossfitagni-ce5c.vercel.app",
   mapsQueryUrl:
     "https://www.google.com/maps/search/?api=1&query=CrossFit+Agni+2C-738+2nd+Cross+Rd+HRBR+Layout+1st+Block+Subbaiahnapalya+Banaswadi+Bengaluru+560043",
   affiliateStatus: "Official CrossFit Affiliate · 10+ Years in Bengaluru",

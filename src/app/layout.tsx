@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.crossfitagni.com"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://crossfitagni-ce5c.vercel.app"
   ),
   title: {
     default:
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.crossfitagni.com",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://crossfitagni-ce5c.vercel.app",
     siteName: "CrossFit Agni",
     title: "CrossFit Agni | Built Through Discipline. Forged in Agni.",
     description:

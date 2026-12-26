@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.crossfitagni.com";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://crossfitagni-ce5c.vercel.app";
   return {
     rules: [
       {
